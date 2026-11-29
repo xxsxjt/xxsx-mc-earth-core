@@ -92,5 +92,15 @@
   "tooltip.earth_core.solution_solute": "  • 溶质 %s：%s",
   "tooltip.earth_core.solution_solvent": "  • 溶剂 %s：%s",
   "solute.minecraft.water": "净水",
-  "solute.earth_xuanxue.spirit_qi": "天地灵气"
+  "solute.earth_xuanxue.spirit_qi": "天地灵气",
+  "solute.earth_core.salt": "海盐（氯化钠）",
+  "solute.earth_core.crude_oil": "原油",
+  "solute.minecraft.redstone": "红石微晶",
+  "solute.minecraft.glowstone": "萤石粉",
+  "substance.earth_core.iron": "铁",
+  "substance.earth_core.copper": "铜",
+  "substance.earth_core.gold": "金",
+  "substance.earth_core.manganese": "锰",
+  "substance.earth_core.carbon": "碳",
+  "substance.minecraft.ancient_debris": "远古残骸异晶"
 }

@@ -92,5 +92,15 @@
   "tooltip.earth_core.solution_solute": "  • Solute %s: %s",
   "tooltip.earth_core.solution_solvent": "  • Solvent %s: %s",
   "solute.minecraft.water": "Water",
-  "solute.earth_xuanxue.spirit_qi": "Spirit Qi"
+  "solute.earth_xuanxue.spirit_qi": "Spirit Qi",
+  "solute.earth_core.salt": "Sea Salt (NaCl)",
+  "solute.earth_core.crude_oil": "Crude Oil",
+  "solute.minecraft.redstone": "Redstone Crystal",
+  "solute.minecraft.glowstone": "Glowstone Dust",
+  "substance.earth_core.iron": "Iron",
+  "substance.earth_core.copper": "Copper",
+  "substance.earth_core.gold": "Gold",
+  "substance.earth_core.manganese": "Manganese",
+  "substance.earth_core.carbon": "Carbon",
+  "substance.minecraft.ancient_debris": "Ancient Debris Matrix"
 }
