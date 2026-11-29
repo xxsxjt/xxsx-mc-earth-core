@@ -1,5 +1,8 @@
 package com.xxsx.earth.core.api.v1;
 
+import com.xxsx.earth.core.fluid.FluidReactionRegistry;
+import com.xxsx.earth.core.forging.ForgingCraftEngine;
+import com.xxsx.earth.core.matter.ItemSubstanceRegistry;
 import com.xxsx.earth.core.matter.MatterMixtureEngine;
 import com.xxsx.earth.core.matter.SubstanceRegistry;
 
@@ -12,6 +15,9 @@ import com.xxsx.earth.core.matter.SubstanceRegistry;
 public final class EarthCoreApi {
     private static final SubstanceRegistry SUBSTANCES = new SubstanceRegistry();
     private static final MatterMixtureEngine MATTER = new MatterMixtureEngine(SUBSTANCES);
+    private static final ItemSubstanceRegistry ITEM_SUBSTANCES = new ItemSubstanceRegistry();
+    private static final FluidReactionRegistry REACTIONS = new FluidReactionRegistry();
+    private static final ForgingCraftEngine FORGING_CRAFT = new ForgingCraftEngine();
     private static final GeologyQueryApi GEOLOGY = new GeologyQueryApi();
     private static final ThermalUnitsApi THERMAL = new ThermalUnitsApi();
     private static final MaterialPropertyApi MATERIALS = new MaterialPropertyApi();
@@ -24,6 +30,9 @@ public final class EarthCoreApi {
 
     public static SubstanceRegistry substances() { return SUBSTANCES; }
     public static MatterMixtureEngine matter() { return MATTER; }
+    public static ItemSubstanceRegistry itemSubstances() { return ITEM_SUBSTANCES; }
+    public static FluidReactionRegistry reactions() { return REACTIONS; }
+    public static ForgingCraftEngine forgingCraft() { return FORGING_CRAFT; }
     public static GeologyQueryApi geology() { return GEOLOGY; }
     public static ThermalUnitsApi thermal() { return THERMAL; }
     public static MaterialPropertyApi materials() { return MATERIALS; }

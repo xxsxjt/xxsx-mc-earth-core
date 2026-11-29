@@ -16,6 +16,9 @@ public final class SubstanceRegistry {
     public static final String SALT = "earth_core:salt";
     public static final String CRUDE_OIL = "earth_core:crude_oil";
     public static final String SPIRIT_QI = "earth_xuanxue:spirit_qi";
+    public static final String SUGAR = "earth_core:sugar";
+    public static final String RESONANT_FLUX = "earth_core:resonant_flux";
+    public static final String SLAG_OXIDE = "earth_core:slag_oxide";
 
     private final Map<String, SubstanceSpec> byId = new ConcurrentHashMap<>();
 
@@ -69,6 +72,15 @@ public final class SubstanceRegistry {
                 2800.0D, 1680.0D, 2900.0D, 3.0D, 12.0D, 0.90D, 1.35D, 120, 0.12D, 0xF5D26A));
         // Default baseline for spirit_qi so earth_core can reason about it even if queried early;
         // earth_xuanxue may refine or re-register it on mod startup.
+        register(new SubstanceSpec(SUGAR, "solute.earth_core.sugar",
+                SubstancePhase.POWDER, MiscibilityGroup.AQUEOUS,
+                1590.0D, 459.0D, 500.0D, 1.5D, 0.50D, 0.05D, 0.30D, 650, 0.19D, 0xFFF5E6));
+        register(new SubstanceSpec(RESONANT_FLUX, "solute.earth_core.resonant_flux",
+                SubstancePhase.SOLUTE, MiscibilityGroup.AQUEOUS,
+                1040.0D, 260.0D, 420.0D, 0.0D, 2.20D, 2.40D, 2.80D, 900, 0.28D, 0xE85CFF));
+        register(new SubstanceSpec(SLAG_OXIDE, "substance.earth_core.slag_oxide",
+                SubstancePhase.SOLID, MiscibilityGroup.INERT,
+                3200.0D, 1650.0D, 2800.0D, 3.0D, 1.4D, 0.02D, 0.10D, 0, 0.0D, 0x6A6460));
         register(new SubstanceSpec(SPIRIT_QI, "solute.earth_xuanxue.spirit_qi",
                 SubstancePhase.SOLUTE, MiscibilityGroup.AQUEOUS,
                 980.0D, 270.0D, 385.0D, 0.0D, 1.25D, 0.95D, 2.50D, 1000, 0.30D, 0x3CE8D4));

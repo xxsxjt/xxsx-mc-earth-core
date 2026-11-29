@@ -2,6 +2,7 @@ package com.xxsx.earth.core.api.v1;
 
 import com.xxsx.earth.core.component.EarthCoreComponents;
 import com.xxsx.earth.core.component.MaterialComposition;
+import com.xxsx.earth.core.forging.ForgingState;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -75,6 +76,12 @@ public final class ForgingPresetApi {
      */
     public MaterialProfile resolveProfile(ItemStack stack) {
         if (stack != null && !stack.isEmpty()) {
+            ForgingState forged = stack.get(EarthCoreComponents.FORGING_STATE.get());
+            if (forged != null) {
+                return EarthCoreApi.forgingCraft()
+                        .evaluate(forged, EarthCoreApi.substances(), EarthCoreApi.matter())
+                        .toMaterialProfile(forged);
+            }
             MaterialComposition comp = stack.get(EarthCoreComponents.MATERIAL_COMPOSITION.get());
             if (comp != null) {
                 MaterialProfile base = defaultPresets.getOrDefault(comp.presetId(), defaultPresets.get("iron"));

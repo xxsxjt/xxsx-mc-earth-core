@@ -3,6 +3,18 @@ package com.xxsx.earth.core.fluid;
 import com.xxsx.earth.core.api.v1.EarthCoreApi;
 import com.xxsx.earth.core.api.v1.FluidMixtureApi;
 import com.xxsx.earth.core.component.SolutionComposition;
+import com.xxsx.earth.core.matter.ItemSubstanceRegistry;
+import com.xxsx.earth.core.matter.MatterMixtureEngine;
+import com.xxsx.earth.core.matter.SubstanceSpec;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,6 +56,72 @@ public final class WorldFluidMixtureHooks {
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
             WorldFluidMixtureData.get(serverLevel).tick(serverLevel);
+            if (serverLevel.getGameTime() % 10L == 0L && !serverLevel.players().isEmpty()) {
+                tickWorldItemDissolution(serverLevel);
+            }
+        }
+    }
+
+    /**
+     * Scans water-submerged dropped items near players and dissolves soluble items
+     * (e.g. Redstone, Glowstone, Sugar, Xuanxue Spirit Stones/Herbs) into the 3D fluid field
+     * respecting solubility ceilings via {@link MatterMixtureEngine#computeDissolution}.
+     */
+    private static void tickWorldItemDissolution(ServerLevel level) {
+        Set<Integer> visited = new HashSet<>();
+        int dissolvedCount = 0;
+        for (ServerPlayer player : level.players()) {
+            if (dissolvedCount >= 16) {
+                break;
+            }
+            AABB box = player.getBoundingBox().inflate(24.0D);
+            List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box,
+                    e -> e.isAlive() && e.getAge() >= 8 && !e.getItem().isEmpty());
+            for (ItemEntity itemEntity : items) {
+                if (dissolvedCount >= 16) {
+                    break;
+                }
+                if (!visited.add(itemEntity.getId())) {
+                    continue;
+                }
+                BlockPos pos = itemEntity.blockPosition();
+                if (!WorldFluidMixtureData.isMiscibleWaterCell(level, pos.getX(), pos.getY(), pos.getZ())) {
+                    continue;
+                }
+                ItemStack stack = itemEntity.getItem();
+                Identifier itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+                Optional<ItemSubstanceRegistry.ItemSubstanceProfile> profOpt =
+                        EarthCoreApi.itemSubstances().find(itemId.toString());
+                if (profOpt.isEmpty() || !profOpt.get().isWaterSoluble()) {
+                    continue;
+                }
+                ItemSubstanceRegistry.ItemSubstanceProfile profile = profOpt.get();
+                String soluteId = profile.primarySoluteId();
+                FluidCellMixture sparse = WorldFluidMixtureData.get(level).getSparse(pos);
+                int currentPpm = sparse.ppmOf(soluteId);
+                // Convert per-item dissolve ppm into equivalent solid mass (mg) for 1000 mB water cell
+                long equivalentMg = profile.dissolvePpmPerItem();
+                MatterMixtureEngine.DissolutionResult res = EarthCoreApi.matter().computeDissolution(
+                        soluteId, equivalentMg, currentPpm, 1000);
+                if (res.dissolvedMicroUnits() < Math.max(2_000, profile.dissolvePpmPerItem() / 5)) {
+                    continue; // Cell is already saturated for this solute
+                }
+                EarthCoreApi.fluids().injectSolute(level, pos, soluteId, res.dissolvedMicroUnits(), sparse.temperatureK());
+                stack.shrink(1);
+                if (stack.isEmpty()) {
+                    itemEntity.discard();
+                } else {
+                    itemEntity.setItem(stack);
+                }
+                SubstanceSpec spec = EarthCoreApi.substances().getOrDefaultAqueous(soluteId);
+                level.sendParticles(
+                        new DustParticleOptions(spec.tintRgb(), 1.0F),
+                        itemEntity.getX(), itemEntity.getY() + 0.25D, itemEntity.getZ(),
+                        8, 0.20D, 0.15D, 0.20D, 0.02D
+                );
+                level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.25F);
+                dissolvedCount++;
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 package com.xxsx.earth.core.component;
 
 import com.xxsx.earth.core.EarthCore;
+import com.xxsx.earth.core.forging.ForgingState;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -23,4 +24,8 @@ public final class EarthCoreComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<MaterialComposition>> MATERIAL_COMPOSITION =
             DATA_COMPONENTS.registerComponentType("material_composition", builder ->
                     builder.persistent(MaterialComposition.CODEC).networkSynchronized(MaterialComposition.STREAM_CODEC));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ForgingState>> FORGING_STATE =
+            DATA_COMPONENTS.registerComponentType("forging_state", builder ->
+                    builder.persistent(ForgingState.CODEC).networkSynchronized(ForgingState.STREAM_CODEC));
 }

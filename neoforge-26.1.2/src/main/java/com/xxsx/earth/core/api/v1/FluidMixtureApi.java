@@ -158,6 +158,21 @@ public final class FluidMixtureApi {
      * Samples the complete effective {@link SolutionComposition} of a world fluid block
      * (merging implicit biome baselines such as seawater salt with sparse diffused solutes).
      */
+    public Map<String, Integer> sampleAmbientBaselinePpm(Level level, BlockPos pos) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        if (level == null || pos == null) {
+            return out;
+        }
+        FluidState fs = level.getFluidState(pos);
+        if (fs.isEmpty()) {
+            return out;
+        }
+        for (BaselineSolventProvider provider : baselineProviders) {
+            provider.populateBaseline(level, pos, fs, out);
+        }
+        return out;
+    }
+
     public SolutionComposition sampleWorldFluid(Level level, BlockPos pos) {
         if (level == null || pos == null) {
             return SolutionComposition.PURE_WATER_BUCKET;

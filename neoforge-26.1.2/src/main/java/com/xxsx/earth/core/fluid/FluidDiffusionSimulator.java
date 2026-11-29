@@ -1,5 +1,6 @@
 package com.xxsx.earth.core.fluid;
 
+import com.xxsx.earth.core.matter.MiscibilityGroup;
 import com.xxsx.earth.core.matter.SubstanceRegistry;
 import com.xxsx.earth.core.matter.SubstanceSpec;
 import java.util.ArrayDeque;
@@ -140,6 +141,31 @@ public final class FluidDiffusionSimulator {
         return new FluidCellMixture(taken, cur.temperatureK());
     }
 
+    public void replaceCell(int x, int y, int z, FluidCellMixture next) {
+        long key = pack(x, y, z);
+        if (next == null || next.isEmpty()) {
+            if (cells.remove(key) != null) {
+                wakeNeighbors(x, y, z);
+            }
+        } else {
+            cells.put(key, next);
+            enqueue(key);
+            wakeNeighbors(x, y, z);
+        }
+    }
+
+    public void setCellTemperature(int x, int y, int z, int tempK) {
+        long key = pack(x, y, z);
+        FluidCellMixture cur = cells.get(key);
+        if (cur == null || cur.isEmpty()) {
+            return;
+        }
+        int clamped = Math.max(1, tempK);
+        if (cur.temperatureK() != clamped) {
+            cells.put(key, new FluidCellMixture(cur.solutePpm(), clamped));
+        }
+    }
+
     public void removeCell(int x, int y, int z) {
         long key = pack(x, y, z);
         if (cells.remove(key) != null) {
@@ -241,7 +267,77 @@ public final class FluidDiffusionSimulator {
                 }
 
                 SubstanceSpec spec = substances.getOrDefaultAqueous(soluteId);
-                double baseD = Math.max(0.06D, Math.min(0.42D, spec.diffusivityCoeff()));
+                boolean immiscible = spec.miscibilityGroup() != MiscibilityGroup.AQUEOUS;
+                boolean buoyantImmiscible = immiscible && spec.densityKgM3() < 995.0D;
+                boolean denseImmiscible = immiscible && spec.densityKgM3() > 1030.0D;
+
+                // Immiscible phase stratification (e.g. crude oil rising to water surface without sinking,
+                // or heavy immiscible sludge sinking to the basin floor).
+                if (buoyantImmiscible) {
+                    int upIndex = -1;
+                    for (int i = 0; i < validCount; i++) {
+                        if (DIRS[nIdx[i]][1] > 0) {
+                            upIndex = i;
+                            break;
+                        }
+                    }
+                    if (upIndex >= 0) {
+                        long upKey = nKeys[upIndex];
+                        FluidCellMixture upCell = cells.getOrDefault(upKey, FluidCellMixture.EMPTY);
+                        int upPpm = upCell.ppmOf(soluteId);
+                        int headroom = FluidCellMixture.MAX_PPM - upPpm;
+                        if (headroom > 0) {
+                            int lift = Math.min(headroom, Math.max(1, (int) Math.ceil(myPpm * 0.65D)));
+                            int remaining = myPpm - lift;
+                            if (remaining <= 0) {
+                                selfNextMap.remove(soluteId);
+                            } else {
+                                selfNextMap.put(soluteId, remaining);
+                            }
+                            cells.put(upKey, upCell.withAdded(soluteId, lift, cell.temperatureK()));
+                            enqueue(upKey);
+                            cellChanged = true;
+                            if (remaining > 0) {
+                                stillHasGradient = true;
+                            }
+                            continue;
+                        }
+                    }
+                } else if (denseImmiscible) {
+                    int downIndex = -1;
+                    for (int i = 0; i < validCount; i++) {
+                        if (DIRS[nIdx[i]][1] < 0) {
+                            downIndex = i;
+                            break;
+                        }
+                    }
+                    if (downIndex >= 0) {
+                        long downKey = nKeys[downIndex];
+                        FluidCellMixture downCell = cells.getOrDefault(downKey, FluidCellMixture.EMPTY);
+                        int downPpm = downCell.ppmOf(soluteId);
+                        int headroom = FluidCellMixture.MAX_PPM - downPpm;
+                        if (headroom > 0) {
+                            int sink = Math.min(headroom, Math.max(1, (int) Math.ceil(myPpm * 0.65D)));
+                            int remaining = myPpm - sink;
+                            if (remaining <= 0) {
+                                selfNextMap.remove(soluteId);
+                            } else {
+                                selfNextMap.put(soluteId, remaining);
+                            }
+                            cells.put(downKey, downCell.withAdded(soluteId, sink, cell.temperatureK()));
+                            enqueue(downKey);
+                            cellChanged = true;
+                            if (remaining > 0) {
+                                stillHasGradient = true;
+                            }
+                            continue;
+                        }
+                    }
+                }
+
+                double baseD = immiscible
+                        ? Math.max(0.08D, Math.min(0.24D, Math.max(0.12D, spec.diffusivityCoeff())))
+                        : Math.max(0.06D, Math.min(0.42D, spec.diffusivityCoeff()));
 
                 int lowerCount = 0;
                 int maxNeighborPpm = 0;
@@ -254,10 +350,16 @@ public final class FluidDiffusionSimulator {
                     if (nPpm > maxNeighborPpm) {
                         maxNeighborPpm = nPpm;
                     }
+                    int[] dir = DIRS[nIdx[i]];
+                    if (buoyantImmiscible && dir[1] < 0) {
+                        continue; // Surface slick never sinks back down into deep water
+                    }
+                    if (denseImmiscible && dir[1] > 0) {
+                        continue; // Dense immiscible bottom layer never rises upward
+                    }
                     int diff = myPpm - nPpm;
                     if (diff > QUIET_GRADIENT_PPM) {
                         diffs[i] = diff;
-                        int[] dir = DIRS[nIdx[i]];
                         double dirWeight = directionalWeight(spec.densityKgM3(), dir[1]);
                         double flow = Math.max(0.35D, Math.min(1.85D, world.flowBias(x, y, z, dir[0], dir[1], dir[2])));
                         weights[i] = dirWeight * flow;
