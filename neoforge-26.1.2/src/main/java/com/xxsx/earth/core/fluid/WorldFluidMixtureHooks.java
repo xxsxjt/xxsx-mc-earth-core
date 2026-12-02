@@ -101,10 +101,10 @@ public final class WorldFluidMixtureHooks {
                 int currentPpm = sparse.ppmOf(soluteId);
                 // Convert per-item dissolve ppm into equivalent solid mass (mg) for 1000 mB water cell
                 long equivalentMg = profile.dissolvePpmPerItem();
-                MatterMixtureEngine.DissolutionResult res = EarthCoreApi.matter().computeDissolution(
+                MatterMixtureEngine.DissolutionResult res = EarthCoreApi.matter().computeWholeItemDissolution(
                         soluteId, equivalentMg, currentPpm, 1000);
-                if (res.dissolvedMicroUnits() < Math.max(2_000, profile.dissolvePpmPerItem() / 5)) {
-                    continue; // Cell is already saturated for this solute
+                if (res.remainingSolidMg() > 0L || res.dissolvedMicroUnits() <= 0) {
+                    continue; // Preserve whole solid item when cell lacks full headroom
                 }
                 EarthCoreApi.fluids().injectSolute(level, pos, soluteId, res.dissolvedMicroUnits(), sparse.temperatureK());
                 stack.shrink(1);

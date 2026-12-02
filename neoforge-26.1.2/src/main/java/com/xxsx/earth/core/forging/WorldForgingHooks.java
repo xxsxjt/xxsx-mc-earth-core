@@ -20,6 +20,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -341,7 +342,7 @@ public final class WorldForgingHooks {
         }
         if (metrics.hasDefectWarning() && weapon.isDamageableItem()
                 && attacker.getRandom().nextFloat() < metrics.brittlenessRisk() * 0.45F) {
-            weapon.hurtAndBreak(1, attacker, attacker.getUsedItemHand());
+            weapon.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
             if (attacker instanceof ServerPlayer sp) {
                 sp.sendSystemMessage(Component.translatable("msg.earth_core.forge.brittle_chip")
                         .withStyle(ChatFormatting.RED), true);

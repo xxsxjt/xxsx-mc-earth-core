@@ -223,6 +223,11 @@ public final class FluidDiffusionSimulator {
             int y = unpackY(key);
             int z = unpackZ(key);
 
+            if (!world.isPositionLoaded(x, y, z)) {
+                enqueue(key);
+                continue;
+            }
+
             if (!world.isMiscibleFluid(x, y, z)) {
                 if (cells.remove(key) != null) {
                     pruned++;
@@ -236,19 +241,28 @@ public final class FluidDiffusionSimulator {
                 continue;
             }
 
-            // Discover connected miscible neighbors
+            // Discover connected miscible neighbors without touching unloaded chunks
             int validCount = 0;
+            boolean hasUnloadedNeighbor = false;
             long[] nKeys = new long[6];
             int[] nIdx = new int[6];
             for (int d = 0; d < 6; d++) {
                 int nx = x + DIRS[d][0];
                 int ny = y + DIRS[d][1];
                 int nz = z + DIRS[d][2];
+                if (!world.isPositionLoaded(nx, ny, nz)) {
+                    hasUnloadedNeighbor = true;
+                    continue;
+                }
                 if (world.isMiscibleFluid(nx, ny, nz)) {
                     nKeys[validCount] = pack(nx, ny, nz);
                     nIdx[validCount] = d;
                     validCount++;
                 }
+            }
+
+            if (hasUnloadedNeighbor) {
+                enqueue(key);
             }
 
             if (validCount == 0) {

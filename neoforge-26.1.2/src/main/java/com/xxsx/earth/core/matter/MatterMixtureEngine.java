@@ -121,6 +121,19 @@ public final class MatterMixtureEngine {
     }
 
     /**
+     * Whole-item mass-conserving dissolution check: only consumes the solid item if the fluid cell
+     * has sufficient saturation headroom for the entire item, preventing silent partial mass loss.
+     */
+    public DissolutionResult computeWholeItemDissolution(
+            String substanceId, long solidMassMg, int currentCellPpm, int cellVolumeMb) {
+        DissolutionResult result = computeDissolution(substanceId, solidMassMg, currentCellPpm, cellVolumeMb);
+        if (result.remainingSolidMg() > 0L) {
+            return new DissolutionResult(0, solidMassMg, result.saturated());
+        }
+        return result;
+    }
+
+    /**
      * Computes how much of a solid solute dissolves into a water cell before hitting its
      * solubility limit (1,000,000 micro-units = 1000 permille = full saturation per 1000 mB).
      */

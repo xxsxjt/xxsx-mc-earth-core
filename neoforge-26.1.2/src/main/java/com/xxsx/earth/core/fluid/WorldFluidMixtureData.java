@@ -400,6 +400,11 @@ public final class WorldFluidMixtureData extends SavedData {
 
     private record ServerLevelAdapter(ServerLevel level) implements FluidWorldAdapter {
         @Override
+        public boolean isPositionLoaded(int x, int y, int z) {
+            return level.isLoaded(new BlockPos(x, y, z));
+        }
+
+        @Override
         public boolean isMiscibleFluid(int x, int y, int z) {
             return isMiscibleWaterCell(level, x, y, z);
         }

@@ -1,5 +1,9 @@
 package com.xxsx.earth.core.api.v1;
 
+import com.xxsx.earth.core.energy.EnergyInteractionRegistry;
+import com.xxsx.earth.core.energy.EnergyRegistry;
+import com.xxsx.earth.core.energy.EnergyTransferService;
+import com.xxsx.earth.core.energy.VanillaAnomalyRegistry;
 import com.xxsx.earth.core.fluid.FluidReactionRegistry;
 import com.xxsx.earth.core.forging.ForgingCraftEngine;
 import com.xxsx.earth.core.matter.ItemSubstanceRegistry;
@@ -25,6 +29,10 @@ public final class EarthCoreApi {
     private static final FluidMixtureApi FLUIDS = new FluidMixtureApi();
     private static final ForgingPresetApi FORGING = new ForgingPresetApi();
     private static final AddonCompatApi COMPAT = new AddonCompatApi();
+    private static final EnergyRegistry ENERGIES = new EnergyRegistry();
+    private static final EnergyInteractionRegistry ENERGY_INTERACTIONS = new EnergyInteractionRegistry();
+    private static final EnergyTransferService ENERGY_TRANSFER = new EnergyTransferService(ENERGY_INTERACTIONS);
+    private static final VanillaAnomalyRegistry VANILLA_ANOMALIES = new VanillaAnomalyRegistry();
 
     private EarthCoreApi() {}
 
@@ -40,4 +48,8 @@ public final class EarthCoreApi {
     public static FluidMixtureApi fluids() { return FLUIDS; }
     public static ForgingPresetApi forging() { return FORGING; }
     public static AddonCompatApi compat() { return COMPAT; }
+    public static EnergyRegistry energies() { return ENERGIES; }
+    public static EnergyInteractionRegistry energyInteractions() { return ENERGY_INTERACTIONS; }
+    public static EnergyTransferService energyTransfer() { return ENERGY_TRANSFER; }
+    public static VanillaAnomalyRegistry vanillaAnomalies() { return VANILLA_ANOMALIES; }
 }
