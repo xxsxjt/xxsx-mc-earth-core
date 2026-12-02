@@ -3,11 +3,11 @@
 地球（硬核）系列的统一**极薄法则内核与共享前置基座**（Minecraft `26.1.2` / NeoForge `26.1.2.124` / JDK `25` / `AGPL-3.0-only`）。
 
 - **设计理念与长期架构规划（RFC）**：详见 [`docs/ARCHITECTURE_VISION.md`](./docs/ARCHITECTURE_VISION.md)
-  > 注：`docs/ARCHITECTURE_VISION.md` 记录的是持续演进中的长期愿景与分阶段路线；本 README 严格仅列示当前 `v0.6.0` 源码已实际落地并通过单元测试的能力。
+  > 注：`docs/ARCHITECTURE_VISION.md` 记录的是持续演进中的长期愿景与分阶段路线；本 README 严格仅列示当前 `v0.6.1` 源码已实际落地并通过单元测试的能力。
 
 ---
 
-## 当前版本已实现能力（`v0.6.0` · 阶段 1 + 阶段 2 落地）
+## 当前版本已实现能力（`v0.6.1` · 阶段 1 + 阶段 2 落地与稳定性加固）
 
 - **统一标识与产物**：`modId = earth_core`、Java 包名 `com.xxsx.earth.core`、工程目录 `neoforge-26.1.2/`、1.0 成品前固定测试文件名 `earth-core-neoforge-26.1.2-beta.jar`。
 - **世界级 3D 稀疏液体扩散、油水分层、固-液溶解与反应引擎（`com.xxsx.earth.core.fluid` + `FluidMixtureApi`）**：
@@ -25,8 +25,8 @@
   - `EarthCoreApi` 统一入口：`fluids()`、`substances()`、`matter()`、`itemSubstances()`、`reactions()`、`forgingCraft()`、`forging()`、`geology()`、`thermal()`、`materials()`、`support()`、`compat()`；
   - 共享组件：`Grade`、`MaterialBatch`、`MaterialComposition`、`SolutionComposition`、`ForgingState`。
 - **兼容性与待演进边界（诚实标注）**：
-  - 已完成：阶段 1（世界 3D 液体扩散 + 统一物质底座）与阶段 2（不互溶油水分层 + 固-液溶解与沸腾析晶 + 流体接触反应 + 高自由度冶金锻造，13 项 JUnit 5 单测全绿）；
-  - 尚在阶段 3 规划中：统一能量守恒转换网络（科学能量 ↔ 灵气/魔力/信仰、原版红石/篝火/黑曜石异常能量机制）与第三方大模组（天境/机械动力/铁魔法等）联动协议；
+  - 已完成：阶段 1（世界 3D 液体扩散 + 统一物质底座）、阶段 2（不互溶油水分层 + 固-液溶解与沸腾析晶 + 流体接触反应 + 高自由度冶金锻造）及 `v0.6.1` P0 稳定性加固（区块卸载/流体守恒与未回火脆裂耐久边界修复）；
+  - 尚在阶段 3 规划中：**异质能量域开放框架与标准联动接口（SPI）**（各能量体系本质独立、各管其账，核心仅提供统一对接标准而不做「信仰直接转电」类违和直转）、原版红石/篝火/黑曜石异常现象利用与第三方大模组（天境/机械动力/铁魔法等）联动协议；
   - 既有 32 类有限储量矿床方块仍暂留 `earth_core`，将在后续版本逐步迁回 `earth_geography`；提供 8 项 `earth_lore` 可选学科根学识节点（不安装 `earth_lore` 时零依赖独立运行）。
 
 ---
@@ -40,4 +40,4 @@ cd neoforge-26.1.2
 
 ---
 
-_文档最后更新：`2026-11-29T12:13:03.911Z`_
+_文档最后更新：`2026-12-02T02:47:38.368Z`_
