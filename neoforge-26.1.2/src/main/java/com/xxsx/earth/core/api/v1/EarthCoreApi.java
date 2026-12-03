@@ -1,5 +1,7 @@
 package com.xxsx.earth.core.api.v1;
 
+import com.xxsx.earth.core.compat.PantheonRelationRegistry;
+import com.xxsx.earth.core.compat.ThirdPartyCompatRegistry;
 import com.xxsx.earth.core.energy.EnergyInteractionRegistry;
 import com.xxsx.earth.core.energy.EnergyRegistry;
 import com.xxsx.earth.core.energy.EnergyTransferService;
@@ -33,6 +35,8 @@ public final class EarthCoreApi {
     private static final EnergyInteractionRegistry ENERGY_INTERACTIONS = new EnergyInteractionRegistry();
     private static final EnergyTransferService ENERGY_TRANSFER = new EnergyTransferService(ENERGY_INTERACTIONS);
     private static final VanillaAnomalyRegistry VANILLA_ANOMALIES = new VanillaAnomalyRegistry();
+    private static final ThirdPartyCompatRegistry THIRD_PARTY_COMPAT = new ThirdPartyCompatRegistry(COMPAT);
+    private static final PantheonRelationRegistry PANTHEONS = new PantheonRelationRegistry();
 
     private EarthCoreApi() {}
 
@@ -52,4 +56,6 @@ public final class EarthCoreApi {
     public static EnergyInteractionRegistry energyInteractions() { return ENERGY_INTERACTIONS; }
     public static EnergyTransferService energyTransfer() { return ENERGY_TRANSFER; }
     public static VanillaAnomalyRegistry vanillaAnomalies() { return VANILLA_ANOMALIES; }
+    public static ThirdPartyCompatRegistry thirdPartyCompat() { return THIRD_PARTY_COMPAT; }
+    public static PantheonRelationRegistry pantheons() { return PANTHEONS; }
 }

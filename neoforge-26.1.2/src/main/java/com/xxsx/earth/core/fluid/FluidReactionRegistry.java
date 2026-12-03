@@ -58,6 +58,28 @@ public final class FluidReactionRegistry {
 
     private void registerBuiltIns() {
         // Redstone + Spirit Qi -> Exothermic Resonant Qi-Redstone Flux (bridges vanilla anomaly & Xuanxue!)
+        // Magic Liquid Aether + Xuanxue Spirit Qi -> Harmonic Endothermic Stabilization
+        register(new FluidReactionRule(
+                "earth_core:aether_qi_harmonic",
+                "earth_magic:liquid_aether", 25_000,
+                SubstanceRegistry.SPIRIT_QI, 25_000,
+                12_000, 12_000,
+                SubstanceRegistry.RESONANT_FLUX, 22_000,
+                273, -6,
+                null,
+                0x8C9EFF
+        ));
+        // Theology Holy Water + Redstone -> Consecrated Purification (clears chaotic redstone solute)
+        register(new FluidReactionRule(
+                "earth_core:holy_redstone_purification",
+                "earth_theology:holy_water", 20_000,
+                "minecraft:redstone", 20_000,
+                8_000, 18_000,
+                null, 0,
+                273, 4,
+                null,
+                0xFFF59D
+        ));
         register(new FluidReactionRule(
                 "earth_core:redstone_qi_resonance",
                 "minecraft:redstone", 30_000,
