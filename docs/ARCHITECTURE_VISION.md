@@ -2,10 +2,10 @@
 
 > **文档性质说明（致源码阅读者与协作者）**
 > 本文记录「地球（硬核）系列」的**长期设计哲学、模块分工格局与底层架构规划（持续演进中）**。
-> **实现进度透明声明**：截至 `earth_core v0.7.0` / 地球系列全部 9 模组阶段 3 统一发版（`earth_lore v0.2.3`、`earth_geography v0.4.2`、`earth_human v0.2.0`、`earth_life_sciences v0.2.0`、`earth_physical_sciences v0.2.0`、`earth_xuanxue v0.10.1`、`earth_magic v0.8.1`、`earth_theology v0.2.0`），**阶段 1（世界级 3D 稀疏液体扩散与统一物质底座）、阶段 2（不互溶油水分层、世界固-液溶解与沸腾析晶、跨模组流体接触反应及《锻刀大赛》式高自由度冶金锻造引擎）以及阶段 3（异质能量域开放框架 SPI、原版异常能量注册表与第三方兼容注册表）均已全部落地并通过全 9 仓联合构建与单测**；阶段 4 将继续深化第三方大模组（天境/机械动力/铁魔法等）实机桥接与跨学科玩法内容，请以各仓库根目录 `README.md` 及 `neoforge-26.1.2/src/` 源码为准。
+> **实现进度透明声明**：截至 `earth_core v0.7.1` / 地球系列全部 9 模组阶段 4 审计清零与跨体系深化发版（`earth_lore v0.2.2`、`earth_geography v0.4.2`、`earth_human v0.2.1`、`earth_life_sciences v0.2.1`、`earth_physical_sciences v0.2.1`、`earth_xuanxue v0.10.1`、`earth_magic v0.8.2`、`earth_theology v0.2.1`），**阶段 1（世界级 3D 稀疏液体扩散与统一物质底座）、阶段 2（不互溶油水分层、世界固-液溶解与沸腾析晶、跨模组流体接触反应及《锻刀大赛》式高自由度冶金锻造引擎）、阶段 3（异质能量域开放框架 SPI、原版异常能量注册表）以及阶段 4（神系冲突/和解契约、第三方生态软兼容目录、跨模组世界水体浸泡与全 9 仓 IPN/16px 审计清零）均已落地并通过全 9 仓联合构建与单测**；后续将继续深化第三方大模组运行时实机联动与核心瘦身，请以各仓库根目录 `README.md` 及 `neoforge-26.1.2/src/` 源码为准。
 >
 > - **目标平台**：Minecraft `26.1.2` / NeoForge `26.1.2.124` / JDK `25` / `AGPL-3.0-only`
-> - **最后更新**：`2026-12-03T10:08:16.064Z`
+> - **最后更新**：`2026-12-04T01:34:30.231Z`
 
 ---
 
@@ -67,10 +67,15 @@
 - **已落地 SPI（`com.xxsx.earth.core.energy`）**：`EnergyDomain`、`EnergyTypeSpec`、`EnergyRegistry`、`EnergyStorage` / `SimpleEnergyStorage`、`EnergyInteractionContext`、`ContextualEnergyInteraction`、`EnergyInteractionRegistry` 与 `EnergyTransferService` 已全线暴露于 `EarthCoreApi`，并已由全部 8 个下游学科/超凡模组（`Geo/Human/Life/Physics/Xuanhuan/Magic/TheologyEnergyBridge` + `earth_lore`）接入；
 - **世界观自洽的情景化按需联动与原版异常现象**：跨体系交互仅在物理或设定逻辑完全自洽的情景下显式注册（如灵火作热源加热锅炉、电磁感应发电），并配套 `VanillaAnomalyRegistry`（红石/篝火/下界岩常燃）与 `ThirdPartyCompatRegistry`。
 
+### 支柱 5｜跨学科交互协议、世界流体浸泡与第三方生态软兼容 —— `v0.7.1` 阶段 4 基础落地
+- **已落地（`com.xxsx.earth.core.compat` & `FluidReactionRegistry`）**：
+  - `PantheonRelationRegistry` 正式落地神系冲突/紧张/共融/和谐与和解仪式契约（`earth_theology v0.2.1` 已注册圣所×玄学天道紧张可和解关系及圣所×天境女武神和谐协同关系）；
+  - `ThirdPartyCompatRegistry` 正式汇总天境（`aether`）、机械动力（`create`）、格雷科技（`gregtech`）、铁魔法（`irons_spellbooks`）、植物魔法（`botania`）、神秘学（`occultism`）、路石（`waystones`）、JEI 等零硬依赖软兼容档案；
+  - 跨体系世界流体接触反应新增液态以太×天地灵气共振与圣水×红石净化，魔法/神学/生命/人类均已接入世界水体溶解与浸泡钩子；全 9 仓静态审计实现 100% 16×16 方块贴图合规与机器容器零依赖 IPN 兼容。
+
 ---
 
-## 四、待继续深化与定稿的规划议题（阶段 4 · Open RFC）
+## 四、待继续深化与定稿的规划议题（阶段 5 · Open RFC）
 
-- **支柱 5｜跨学科交互协议与第三方大模组联动蓝图**：
-  - 玄学 × 神学的神话人物信仰体系、信仰冲突、排他路线与化解机制；
-  - 基于 `ThirdPartyCompatRegistry` 深化与天境（女武神等）、机械动力、格雷科技、铁魔法、植物魔法、星辉魔法、神秘学等成熟模组的实机桥接与数据包扩展。
+- **第三方模组运行时实机联动深化**：在已落地的 `ThirdPartyCompatRegistry` 档案基础上，结合真实 NeoForge 26.1.2 第三方模组发版节奏，逐步实现天境女武神实体交互、机械动力应力轴实机对接等运行时事件桥接；
+- **核心持续瘦身**：按版本路线将 `earth_core` 遗留的具体矿床方块平滑迁回 `earth_geography`，保持内核极致精简。
