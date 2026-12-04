@@ -155,5 +155,8 @@
   "msg.earth_core.forge.cold_gold_fold": "单质赤金延展性极佳，低温直接捶打融合完成！",
   "tooltip.earth_core.forge.grade.spirit_forged": "灵泉绝锻",
   "tooltip.earth_core.forge.grade.refined": "精锻良材",
-  "tooltip.earth_core.forge.grade.flawed": "暗伤脆胚"
+  "tooltip.earth_core.forge.grade.flawed": "暗伤脆胚",
+  "msg.earth_core.forge.medium.liquid_aether": "液态以太",
+  "msg.earth_core.forge.medium.holy_water": "圣水祝淬",
+  "msg.earth_core.forge.medium.resonant_flux": "谐振灵流"
 }

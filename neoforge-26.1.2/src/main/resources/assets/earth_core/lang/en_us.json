@@ -155,5 +155,8 @@
   "msg.earth_core.forge.cold_gold_fold": "Native Gold cold-welded smoothly due to high ductility!",
   "tooltip.earth_core.forge.grade.spirit_forged": "Spirit-Quenched Masterwork",
   "tooltip.earth_core.forge.grade.refined": "Refined Forged",
-  "tooltip.earth_core.forge.grade.flawed": "Flawed / Brittle"
+  "tooltip.earth_core.forge.grade.flawed": "Flawed / Brittle",
+  "msg.earth_core.forge.medium.liquid_aether": "Liquid Aether",
+  "msg.earth_core.forge.medium.holy_water": "Holy Water",
+  "msg.earth_core.forge.medium.resonant_flux": "Resonant Flux"
 }

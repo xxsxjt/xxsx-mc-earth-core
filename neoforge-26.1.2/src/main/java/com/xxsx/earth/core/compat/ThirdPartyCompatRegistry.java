@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 /**
  * Open third-party ecosystem compatibility registry for the Earth Series.
@@ -64,8 +65,19 @@ public final class ThirdPartyCompatRegistry {
     }
 
     public List<ThirdPartyCompatSpec> activeProfiles() {
+        return activeProfiles(addonCompat::isModLoaded);
+    }
+
+    /**
+     * Evaluates active third-party compat profiles using a caller-supplied mod-loaded predicate.
+     * Enables deterministic testing and custom runtime probes without requiring a live ModList.
+     */
+    public List<ThirdPartyCompatSpec> activeProfiles(Predicate<String> isModLoaded) {
+        if (isModLoaded == null) {
+            return List.of();
+        }
         return profiles.values().stream()
-                .filter(spec -> addonCompat.isModLoaded(spec.targetModId()))
+                .filter(spec -> isModLoaded.test(spec.targetModId()))
                 .toList();
     }
 

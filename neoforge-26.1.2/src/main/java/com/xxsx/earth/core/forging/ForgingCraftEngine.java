@@ -248,14 +248,29 @@ public final class ForgingCraftEngine {
             mediumId = "lava";
             baseQuenchStress = 4;
         } else {
+            int resonantPm = worldMedium == null ? 0 : worldMedium.concentrationOf(SubstanceRegistry.RESONANT_FLUX);
             int spiritPm = worldMedium == null ? 0 : worldMedium.concentrationOf(SubstanceRegistry.SPIRIT_QI);
+            int aetherPm = worldMedium == null ? 0 : worldMedium.concentrationOf("earth_magic:liquid_aether");
+            int holyPm = worldMedium == null ? 0 : worldMedium.concentrationOf("earth_theology:holy_water");
             int saltPm = worldMedium == null ? 0 : worldMedium.concentrationOf(SubstanceRegistry.SALT);
             int oilPm = worldMedium == null ? 0 : worldMedium.concentrationOf(SubstanceRegistry.CRUDE_OIL);
 
-            if (spiritPm >= 20) {
+            if (resonantPm >= 15) {
+                mediumId = "resonant_flux";
+                spiritPpm = resonantPm * 1000;
+                baseQuenchStress = carbonFrac >= 0.014D ? 6 : 3; // Harmonic Resonant Flux dampens martensitic shock
+            } else if (spiritPm >= 20) {
                 mediumId = "spirit_spring";
                 spiritPpm = spiritPm * 1000;
                 baseQuenchStress = carbonFrac >= 0.014D ? 10 : 5; // Spirit Qi cushions thermal shock!
+            } else if (aetherPm >= 20) {
+                mediumId = "liquid_aether";
+                spiritPpm = aetherPm * 1000;
+                baseQuenchStress = carbonFrac >= 0.014D ? 8 : 4; // Liquid Aether channels arcane conductivity
+            } else if (holyPm >= 20) {
+                mediumId = "holy_water";
+                spiritPpm = holyPm * 1000;
+                baseQuenchStress = carbonFrac >= 0.014D ? 7 : 4; // Sanctified water tempers grain cleanly
             } else if (oilPm >= 20) {
                 mediumId = "oil";
                 baseQuenchStress = 4; // Gentle oil quench!
@@ -307,11 +322,29 @@ public final class ForgingCraftEngine {
         // Quench bonuses
         if (state.quenched()) {
             switch (state.quenchMedium()) {
+                case "resonant_flux" -> {
+                    double ratio = Math.min(1.0D, state.quenchSpiritPpm() / 500_000.0D);
+                    hardness += 1.5D + 1.1D * ratio;
+                    toughness += 1.1D + 0.7D * ratio;
+                    qiAffinity += 0.65D + 0.95D * ratio;
+                }
                 case "spirit_spring" -> {
                     double spiritRatio = Math.min(1.0D, state.quenchSpiritPpm() / 500_000.0D);
                     hardness += 1.4D + 1.0D * spiritRatio;
                     toughness += 0.8D + 0.6D * spiritRatio;
                     qiAffinity += 0.45D + 0.85D * spiritRatio;
+                }
+                case "liquid_aether" -> {
+                    double ratio = Math.min(1.0D, state.quenchSpiritPpm() / 500_000.0D);
+                    hardness += 1.3D + 0.85D * ratio;
+                    toughness += 0.7D + 0.5D * ratio;
+                    qiAffinity += 0.55D + 0.85D * ratio;
+                }
+                case "holy_water" -> {
+                    double ratio = Math.min(1.0D, state.quenchSpiritPpm() / 500_000.0D);
+                    hardness += 1.25D + 0.55D * ratio;
+                    toughness += 1.15D + 0.55D * ratio;
+                    qiAffinity += 0.35D + 0.50D * ratio;
                 }
                 case "brine" -> {
                     hardness += 1.7D;
@@ -357,9 +390,18 @@ public final class ForgingCraftEngine {
         if (defect) {
             gradeKey = "flawed";
             gradeZh = "暗伤脆胚";
+        } else if (state.quenched() && "resonant_flux".equals(state.quenchMedium()) && state.tempered() && state.totalStrikes() >= 4) {
+            gradeKey = "resonant_forged";
+            gradeZh = "谐振绝锻";
         } else if (state.quenched() && "spirit_spring".equals(state.quenchMedium()) && state.tempered() && state.totalStrikes() >= 4) {
             gradeKey = "spirit_forged";
             gradeZh = "灵泉绝锻";
+        } else if (state.quenched() && "liquid_aether".equals(state.quenchMedium()) && state.tempered() && state.totalStrikes() >= 4) {
+            gradeKey = "aether_forged";
+            gradeZh = "以太秘锻";
+        } else if (state.quenched() && "holy_water".equals(state.quenchMedium()) && state.tempered() && state.totalStrikes() >= 4) {
+            gradeKey = "sanctified_forged";
+            gradeZh = "圣泉祝锻";
         } else if (state.quenched() && state.tempered() && state.totalStrikes() >= 5 && attackBonus >= 2.2D) {
             gradeKey = "masterwork";
             gradeZh = "百炼神钢";

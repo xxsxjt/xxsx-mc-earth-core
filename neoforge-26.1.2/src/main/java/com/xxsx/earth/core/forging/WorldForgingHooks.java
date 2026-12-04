@@ -247,6 +247,15 @@ public final class WorldForgingHooks {
             serverLevel.sendParticles(ParticleTypes.CLOUD,
                     pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
                     14, 0.25D, 0.25D, 0.25D, 0.04D);
+            if ("liquid_aether".equals(outcome.mediumId()) || "resonant_flux".equals(outcome.mediumId())) {
+                serverLevel.sendParticles(ParticleTypes.ENCHANT,
+                        pos.getX() + 0.5D, pos.getY() + 1.15D, pos.getZ() + 0.5D,
+                        18, 0.35D, 0.35D, 0.35D, 0.08D);
+            } else if ("holy_water".equals(outcome.mediumId())) {
+                serverLevel.sendParticles(ParticleTypes.END_ROD,
+                        pos.getX() + 0.5D, pos.getY() + 1.15D, pos.getZ() + 0.5D,
+                        14, 0.30D, 0.35D, 0.30D, 0.05D);
+            }
 
             if (player instanceof ServerPlayer sp) {
                 if ("spirit_spring".equals(outcome.mediumId())) {
