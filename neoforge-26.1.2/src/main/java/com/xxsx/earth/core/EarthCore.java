@@ -13,7 +13,7 @@ import org.slf4j.Logger;
 @Mod(EarthCore.MODID)
 public final class EarthCore {
     public static final String MODID = "earth_core";
-    public static final String VERSION = "0.6.0";
+    public static final String VERSION = "0.7.3";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EarthCore(IEventBus modBus) {
@@ -29,9 +29,9 @@ public final class EarthCore {
         NeoForge.EVENT_BUS.addListener(WorldFluidMixtureHooks::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(WorldFluidMixtureHooks.pickupPriority(), WorldFluidMixtureHooks::onBottleOrBucketSample);
 
-        // Freeform Bladesmithing & Metallurgy hooks (heating, alloy folding, zone hammering, live-fluid quenching, tempering)
-        NeoForge.EVENT_BUS.addListener(WorldForgingHooks::onRightClickBlock);
-        NeoForge.EVENT_BUS.addListener(WorldForgingHooks::onRightClickItemQuench);
+        // Thin-core boundary (v0.7.3): active world forging interactions (heating, anvil folding/hammering, quenching)
+        // are owned by the standalone Earth: Forging (earth_forging) discipline mod. Core only keeps passive
+        // evaluation/cooling/inheritance for items that already carry a ForgingState data component.
         NeoForge.EVENT_BUS.addListener(WorldForgingHooks::onPlayerTickCooling);
         NeoForge.EVENT_BUS.addListener(WorldForgingHooks::onItemCrafted);
         NeoForge.EVENT_BUS.addListener(WorldForgingHooks::onLivingIncomingDamage);
