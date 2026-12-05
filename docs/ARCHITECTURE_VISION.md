@@ -2,10 +2,10 @@
 
 > **文档性质说明（致源码阅读者与协作者）**
 > 本文记录「地球（硬核）系列」的**长期设计哲学、模块分工格局与底层架构规划（持续演进中）**。
-> **实现进度透明声明**：截至 `earth_core v0.7.2` / 地球系列阶段 5 发版（`earth_lore v0.2.3`、`earth_geography v0.4.2`、`earth_human v0.2.1` 暂停开发、`earth_life_sciences v0.2.3`、`earth_physical_sciences v0.2.3`、`earth_xuanxue v0.10.1`、`earth_magic v0.8.4`、`earth_theology v0.2.3`），**阶段 1–4 底层支柱、Issue #1 崩溃与数据注册表完整性修复以及阶段 5 跨体系淬火、生存死路修复、8 职业 MC 26.1.2 原生村民交易与天境 II/神秘学零耦合运行时联动均已落地并通过联合构建与单测**；后续将继续推进独立核心拆分（社会学/工程学/化学）与核心瘦身，请以各仓库根目录 `README.md` 及 `neoforge-26.1.2/src/` 源码为准。
+> **实现进度透明声明**：截至 `earth_core v0.7.3` / 地球系列阶段 6 发版（`earth_lore v0.2.3`、`earth_geography v0.4.2`、`earth_forging v0.1.0` 全新独立仓、`earth_human v0.2.1` 暂停开发、`earth_life_sciences v0.2.3`、`earth_physical_sciences v0.2.3`、`earth_xuanxue v0.10.1`、`earth_magic v0.8.4`、`earth_theology v0.3.0`），**阶段 1–6 底层支柱、独立锻造学拆分（核心瘦身为纯 SPI）以及 MC 原生六大神系圣约与多维度灾厄/Boss 祝圣体系均已落地并通过联合构建与单测**；后续将继续推进社会学/工程学/化学独立拆分与遗留矿床资产回迁，请以各仓库根目录 `README.md` 及 `neoforge-26.1.2/src/` 源码为准。
 >
 > - **目标平台**：Minecraft `26.1.2` / NeoForge `26.1.2.124` / JDK `25` / `AGPL-3.0-only`
-> - **最后更新**：`2026-12-04T18:29:22.148Z`
+> - **最后更新**：`2026-12-05T08:04:31.945Z`
 
 ---
 
@@ -55,36 +55,31 @@
   - **世界固-液溶解与沸腾析晶**：向水中丢入红石/萤石/糖/原灵石/灵草等固体自动按饱和度溶解，位于篝火/火焰/岩浆块/熔岩上方的水格持续升温沸腾浓缩并在过饱和时自动析出晶体；
   - **跨模组流体接触反应（`FluidReactionRegistry`）**：内置红石 + 天地灵气放热生成「灵红共振液」（`earth_core:resonant_flux`）及海盐 + 萤石发光卤水反应；`earth_xuanxue` 寻灵罗盘已支持多溶质与受热/沸腾水温实时读数。
 
-### 支柱 3｜《锻刀大赛》式高自由度冶金锻造范式 —— `v0.6.0` 已落地
-- **已落地（`com.xxsx.earth.core.forging`）**：
-  - 完整数据组件 `ForgingState` 与纯物理引擎 `ForgingCraftEngine` + 实机交互桥 `WorldForgingHooks`；
-  - **热处理与叠锻**：在篝火/熔炉/熔岩旁按牛顿热传导升温，在铁砧上持副手掺料自由叠锻（铁+碳/锰炼合金钢、单质金低温易锻、远古残骸需赤金助熔或高温）；
-  - **部位锻打与实水淬火**：按瞄准部位分别锤打「刀脊 / 刃口 / 锋尖」（冷锻或未回火强锤将剧增内应力），趁红炽对准真实世界灵泉/盐水/原油/清水/熔岩入水淬火并吸收实时水体溶质；
-  - **回火消脆与实战兑现**：篝火温和加热触发低温回火大幅降应力，工作台合成成品自动继承 `ForgingState`，`ForgingPresetApi` 统一向玄学法器与原版武器输出伤害、耐久与灵导增益，高应力未回火兵器实战触发脆裂崩刃。
+### 支柱 3｜《锻刀大赛》式高自由度冶金锻造范式 —— `earth_core v0.7.3` 纯 SPI + `earth_forging v0.1.0` 独立学科已落地
+- **核心纯 SPI（`earth_core v0.7.3` · `com.xxsx.earth.core.forging`）**：
+  - 仅保留 `ForgingState` 数据组件、`ForgingCraftEngine` 纯物理引擎、被动降温、工作台成品属性继承、客户端悬浮精锻信息与实战伤害/未回火崩刃评估；**不再劫持原版铁砧、热源或水体右键**，保证未装锻造模组时原版体验零干扰；
+- **独立锻造与冶金学科（`earth_forging v0.1.0` · `xxsxjt/xxsx-mc-earth-forging`）**：
+  - 拥有完整工坊方块（`forge_hearth` 锻造炉、`quench_trough` 淬火槽，12 张 16×16 原版+ 方块贴图）、专业锻造工具（`forging_hammer`、`smithing_tongs`、`whetstone`、`alloy_billet`，4 张 32×32 物品贴图）、主动铁砧分部位锤打/叠锻/跨体系流体淬火/低温回火玩法、可选 `earth_lore` `FRG` 学科 6 节点及 Tetra/匠魂/机械动力软兼容档案。
 
-### 支柱 4｜异质能量域开放框架、标准接口与「按需情景联动 / 上位破格」—— `v0.7.0` 已全 9 仓落地
+### 支柱 4｜异质能量域开放框架、标准接口与「按需情景联动 / 上位破格」—— `v0.7.0` 已全 10 仓落地
 - **本质异质、各管其账（严禁违和直转）**：机械能、热能、电能、化学能与灵气、魔力、信仰、代谢等本质上属于不同维度的独立体系，由各自学科模组掌控内部守恒、传导与法则边界；**绝不在 `earth_core` 内建「信仰直接转电」这类违和的万能汇率换算黑盒**；
-- **已落地 SPI（`com.xxsx.earth.core.energy`）**：`EnergyDomain`、`EnergyTypeSpec`、`EnergyRegistry`、`EnergyStorage` / `SimpleEnergyStorage`、`EnergyInteractionContext`、`ContextualEnergyInteraction`、`EnergyInteractionRegistry` 与 `EnergyTransferService` 已全线暴露于 `EarthCoreApi`，并已由全部 8 个下游学科/超凡模组（`Geo/Human/Life/Physics/Xuanhuan/Magic/TheologyEnergyBridge` + `earth_lore`）接入；
-- **世界观自洽的情景化按需联动与原版异常现象**：跨体系交互仅在物理或设定逻辑完全自洽的情景下显式注册（如灵火作热源加热锅炉、电磁感应发电），并配套 `VanillaAnomalyRegistry`（红石/篝火/下界岩常燃）与 `ThirdPartyCompatRegistry`。
+- **已落地 SPI（`com.xxsx.earth.core.energy`）**：`EnergyDomain`、`EnergyTypeSpec`、`EnergyRegistry`、`EnergyStorage` / `SimpleEnergyStorage`、`EnergyInteractionContext`、`ContextualEnergyInteraction`、`EnergyInteractionRegistry` 与 `EnergyTransferService` 已全线暴露于 `EarthCoreApi`，并已由全部下游学科/超凡模组（含 `ForgingEnergyBridge` 在内全 10 仓）接入；
+- **世界观自洽的情景化按需联动与原版异常现象**：跨体系交互仅在物理或设定逻辑完全自洽的情景下显式注册（如灵火作热源加热锅炉、锻造炉高温热能映射、电磁感应发电），并配套 `VanillaAnomalyRegistry`（红石/篝火/下界岩常燃）与 `ThirdPartyCompatRegistry`。
 
-### 支柱 5｜跨学科交互协议、世界流体浸泡与第三方生态软兼容 —— `v0.7.1` 阶段 4 基础落地
-- **已落地（`com.xxsx.earth.core.compat` & `FluidReactionRegistry`）**：
-  - `PantheonRelationRegistry` 正式落地神系冲突/紧张/共融/和谐与和解仪式契约（`earth_theology v0.2.1` 已注册圣所×玄学天道紧张可和解关系及圣所×天境女武神和谐协同关系）；
-  - `ThirdPartyCompatRegistry` 正式汇总天境（`aether`）、机械动力（`create`）、格雷科技（`gregtech`）、铁魔法（`irons_spellbooks`）、植物魔法（`botania`）、神秘学（`occultism`）、路石（`waystones`）、JEI 等零硬依赖软兼容档案；
-  - 跨体系世界流体接触反应新增液态以太×天地灵气共振与圣水×红石净化，魔法/神学/生命/人类均已接入世界水体溶解与浸泡钩子；全 9 仓静态审计实现 100% 16×16 方块贴图合规与机器容器零依赖 IPN 兼容。
+### 支柱 5｜跨学科交互协议、MC 原生六大神系与第三方生态软兼容 —— `earth_theology v0.3.0` 阶段 6 落地
+- **已落地（`com.xxsx.earth.core.compat` & `earth_theology v0.3.0`）**：
+  - `PantheonRelationRegistry` 正式落地神系冲突/紧张/共融/和谐与和解仪式契约；`earth_theology v0.3.0` 在此之上建成数据驱动的 **MC 原生六大神系圣约体系**（创世秩序 `creation_order`、界域异闻 `liminal_folklore`、裂隙异端 `glitch_heresy`、渊海潮汐 `abyssal_tide`、狱火熔炉 `infernal_crucible`、终末梦境 `end_dream`），完整贯通跨维度恩典脉冲、全维度 Boss/灾厄祝圣（凋零、末影龙、远古守卫者、监守者、溺尸王及下界/末地/三叉戟溺尸系敌对生物）、渊海溺尸王试炼仪式与 `/theology covenant`；
+  - `ThirdPartyCompatRegistry` 正式汇总天境/天境 II（`aether`）、机械动力（`create`）、格雷科技（`gregtech`）、铁魔法（`irons_spellbooks`）、植物魔法（`botania`）、神秘学（`occultism`）、Tetra、匠魂、路石（`waystones`）、JEI 等零硬依赖软兼容档案；
+  - 跨体系世界流体接触反应涵盖液态以太×天地灵气共振与圣水×红石净化；全 10 仓静态审计实现 100% 16×16 方块贴图合规与机器容器零依赖 IPN 兼容。
 
 ---
 
-## 四、架构演进与系统性规划（阶段 6+ · Open RFC）
+## 四、架构演进与系统性规划（阶段 7+ · Open RFC）
 
 > **规划原则声明**：以下规划综合提炼自作者提供的核心方向与灵感示例（**严禁把示例当成死板清单机械照做**），目标是以「世界观自洽 + 机制成体系 + 数据驱动可扩展」为标准落地真正完整的设计。
 
-1. **核心继续瘦身与独立学科拆分（`earth_forging` 等）**：
-   - **锻造学独立拆分（`earth_forging`，地球：锻造学）**：按「极薄法则内核 + 独立可玩学科」宪章，具体的锻打交互（铁砧分部位锤打、热处理/淬火交互、锻造炉/鼓风/淬火槽与独立学识节点）应从 `earth_core` 拆出为独立可玩模组 `earth_forging`；`earth_core` 仅保留极薄的数据契约与物理 SPI（`ForgingState`、物质物性、世界流体溶质读取接口），保证未装锻造模组时绝不强行接管原版铁砧，同时让玄学/魔法/神学可零硬依赖读取精锻属性。
-   - **矿床资产回迁与其他待拆分学科**：按版本路线将早期暂留在 `earth_core` 的具体矿床方块平滑迁回 `earth_geography`，并持续推进社会学（`earth_sociology`）、工程学（`earth_engineering`）、化学（`earth_chemistry`）的独立学科规划。
-2. **《地球：神学》MC 原生神话与全维度生态体系化设计（非零散彩蛋拼凑）**：
-   - 以作者关于「MC 原版跨维度生态（主世界/深海/下界/末地、灾厄与 Boss）、社区创世传说（如 Notch / Herobrine / Entity 303 等）与终末之诗」的灵感为起点，**不局限于硬编码某几个固定梗**，而是构建一套**数据驱动的 MC 原生神系谱系与维度神学框架**：
-     - **神系原型轴（可扩展数据契约）**：覆盖秩序创世、深层隐秘/民间传说、裂隙灾厄/异端、渊海潮汐、下界熔金与终末梦境等多重神学光谱，每条神系具备独立的圣域媒介、虔诚/亵渎演算、专属祈祷与试炼仪式；
-     - **维度怪物与 Boss 生态闭环**：将原版各维度代表性势力与 Boss（主世界亡灵/劫掠、深海溺尸与守卫者/渊海首领、下界凋零与猪灵/烈焰、末地末影龙与终末观察者等）纳入统一的神学互动网络——既支持正统讨伐/祝圣/净化，也支持异端/隐秘派系的禁忌献祭、神系冲突（`CONFLICT`）与普世调和（`RECONCILIATION`）；
-     - **跨模组涌现**：通过 `earth_core` 的 `PantheonRelationRegistry` 与 `ThirdPartyCompatRegistry`，天然兼容天境/天境 II、玄学天道、魔法奥术与未来第三方神话题材模组。
-3. **第三方大模组运行时联动持续深化**：基于已落地的零耦合注册表与运行时探测模式，持续深化与机械动力、AE2、精致存储、天境 II、神秘学、铁魔法等生态模组的玩法协同。
+1. **核心继续瘦身与剩余独立学科拆分**：
+   - `earth_forging` 独立拆分已完成（阶段 6）；后续按版本路线将早期暂留在 `earth_core` 的具体矿床方块平滑迁回 `earth_geography`，并持续推进社会学（`earth_sociology`）、工程学（`earth_engineering`）、化学（`earth_chemistry`）的独立学科落地。
+2. **多维度神学试炼、独立神系建筑群与跨模组涌现深化**：
+   - 基于 `earth_theology v0.3.0` 已落地的六大神系圣约与多维度 Boss/灾厄祝圣闭环，后续扩展各神系专属维度圣地结构、更多高阶试炼 Boss 变体与跨模组神系数据包热扩展。
+3. **第三方大模组运行时联动持续深化**：基于已落地的零耦合注册表与运行时探测模式，持续深化与机械动力、AE2、精致存储、天境 II、神秘学、铁魔法、Tetra/匠魂等生态模组的玩法协同。
