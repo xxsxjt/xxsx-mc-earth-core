@@ -1,22 +1,24 @@
 package com.xxsx.earth.core.api.v1;
 
+import com.xxsx.earth.core.chemistry.ChemistryProcessRegistry;
 import com.xxsx.earth.core.compat.PantheonRelationRegistry;
 import com.xxsx.earth.core.compat.ThirdPartyCompatRegistry;
 import com.xxsx.earth.core.energy.EnergyInteractionRegistry;
 import com.xxsx.earth.core.energy.EnergyRegistry;
 import com.xxsx.earth.core.energy.EnergyTransferService;
 import com.xxsx.earth.core.energy.VanillaAnomalyRegistry;
+import com.xxsx.earth.core.engineering.MechanicalKineticApi;
 import com.xxsx.earth.core.fluid.FluidReactionRegistry;
 import com.xxsx.earth.core.forging.ForgingCraftEngine;
 import com.xxsx.earth.core.matter.ItemSubstanceRegistry;
 import com.xxsx.earth.core.matter.MatterMixtureEngine;
 import com.xxsx.earth.core.matter.SubstanceRegistry;
+import com.xxsx.earth.core.sociology.CivicSettlementRegistry;
 
 /**
  * Stable v1 cross-mod facade for The Earth Core (earth_core).
- * Provides real shared runtime physics, substance, world fluid diffusion, and material engines
- * consumed by earth_geography, earth_xuanxue, earth_chemistry, earth_engineering, earth_life_sciences,
- * earth_magic, earth_theology, etc.
+ * Provides real shared runtime physics, substance, world fluid diffusion, material,
+ * chemistry, engineering, and civic settlement SPIs consumed by all Earth Series disciplines.
  */
 public final class EarthCoreApi {
     private static final SubstanceRegistry SUBSTANCES = new SubstanceRegistry();
@@ -37,6 +39,9 @@ public final class EarthCoreApi {
     private static final VanillaAnomalyRegistry VANILLA_ANOMALIES = new VanillaAnomalyRegistry();
     private static final ThirdPartyCompatRegistry THIRD_PARTY_COMPAT = new ThirdPartyCompatRegistry(COMPAT);
     private static final PantheonRelationRegistry PANTHEONS = new PantheonRelationRegistry();
+    private static final ChemistryProcessRegistry CHEMISTRY = new ChemistryProcessRegistry();
+    private static final MechanicalKineticApi ENGINEERING = new MechanicalKineticApi();
+    private static final CivicSettlementRegistry SOCIOLOGY = new CivicSettlementRegistry();
 
     private EarthCoreApi() {}
 
@@ -58,4 +63,7 @@ public final class EarthCoreApi {
     public static VanillaAnomalyRegistry vanillaAnomalies() { return VANILLA_ANOMALIES; }
     public static ThirdPartyCompatRegistry thirdPartyCompat() { return THIRD_PARTY_COMPAT; }
     public static PantheonRelationRegistry pantheons() { return PANTHEONS; }
+    public static ChemistryProcessRegistry chemistry() { return CHEMISTRY; }
+    public static MechanicalKineticApi engineering() { return ENGINEERING; }
+    public static CivicSettlementRegistry sociology() { return SOCIOLOGY; }
 }

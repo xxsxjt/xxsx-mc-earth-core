@@ -13,7 +13,7 @@ class Stage6ThinCoreForgingSpiTest {
     void coreRetainsPureForgingSpiWithoutHijackingVanillaAnvilInteractions() throws Exception {
         assertNotNull(EarthCoreApi.forgingCraft());
         assertNotNull(EarthCoreApi.forging());
-        assertEquals("0.7.3", EarthCore.VERSION);
+        assertEquals("0.7.4", EarthCore.VERSION);
 
         String earthCoreSrc = Files.readString(
                 Path.of("src/main/java/com/xxsx/earth/core/EarthCore.java"),
