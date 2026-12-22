@@ -1,10 +1,10 @@
 {
   "itemGroup.earth_core.main": "地球：核心基座",
-  "msg.earth_core.hammer_assay": "[地质锤] %s | 矿物族：%s | 实时储量：%d / %d | 品位系数：%.2f",
+  "msg.earth_core.hammer_assay": "[地质锤] %s | 矿物族：%s | 实时储量：%s / %s | 品位系数：%s",
   "msg.earth_core.hammer_non_deposit": "[地质锤] 该方块为普通围岩：%s（非有限储量矿床）。",
-  "msg.earth_core.scanner_hit": "[矿床探测仪] 发现 %s（距离 %d 格，坐标 %d,%d,%d，储量 %d）",
+  "msg.earth_core.scanner_hit": "[矿床探测仪] 发现 %s（距离 %s 格，坐标 %s,%s,%s，储量 %s）",
   "msg.earth_core.scanner_none": "[矿床探测仪] 48 格范围内未探测到原生矿床。",
-  "msg.earth_core.notebook_summary": "[地球核心] 标准大气压 %.3f kPa | 当前海拔估算气温 %.1f K (%.1f℃) | 已注册矿床 %d 类",
+  "msg.earth_core.notebook_summary": "[地球核心] 标准大气压 %s kPa | 当前海拔估算气温 %s K (%s℃) | 已注册矿床 %s 类",
   "block.earth_core.rich_magnetite_ore": "富磁铁矿床",
   "item.earth_core.rich_magnetite_ore": "富磁铁矿床",
   "block.earth_core.magnetite_ore": "磁铁矿床",

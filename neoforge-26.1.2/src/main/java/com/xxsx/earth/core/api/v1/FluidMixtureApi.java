@@ -316,7 +316,7 @@ public final class FluidMixtureApi {
                 String.format("%.1f", tempC)
         ).withStyle(ChatFormatting.AQUA));
         if (c.solutePermille().isEmpty()) {
-            out.accept(Component.translatable("tooltip.earth_core.solution_pure", c.solventId())
+            out.accept(Component.translatable("tooltip.earth_core.solution_pure", soluteDisplayName(c.solventId()))
                     .withStyle(ChatFormatting.GRAY));
         } else {
             for (Map.Entry<String, Integer> e : c.solutePermille().entrySet()) {

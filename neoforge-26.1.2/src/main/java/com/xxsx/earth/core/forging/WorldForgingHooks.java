@@ -192,8 +192,7 @@ public final class WorldForgingHooks {
                                     zoneName,
                                     strike.nextState().spineStrikes(),
                                     strike.nextState().edgeStrikes(),
-                                    strike.nextState().tipStrikes(),
-                                    strike.nextState().temperatureK()
+                                    strike.nextState().tipStrikes()
                             ).withStyle(ChatFormatting.AQUA), true);
                         }
                     }

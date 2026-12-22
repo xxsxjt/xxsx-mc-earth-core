@@ -1,10 +1,10 @@
 {
   "itemGroup.earth_core.main": "Earth: Core Foundation",
-  "msg.earth_core.hammer_assay": "[Geology Hammer] %s | Family: %s | Reserve: %d / %d | Grade: %.2f",
+  "msg.earth_core.hammer_assay": "[Geology Hammer] %s | Family: %s | Reserve: %s / %s | Grade: %s",
   "msg.earth_core.hammer_non_deposit": "[Geology Hammer] Host rock %s (not a finite-reserve deposit).",
-  "msg.earth_core.scanner_hit": "[Ore Scanner] Detected %s (%d blocks away at %d,%d,%d, reserve %d)",
+  "msg.earth_core.scanner_hit": "[Ore Scanner] Detected %s (%s blocks away at %s,%s,%s, reserve %s)",
   "msg.earth_core.scanner_none": "[Ore Scanner] No natural mineral deposit detected within 48 blocks.",
-  "msg.earth_core.notebook_summary": "[Earth Core] STP %.3f kPa | Est. Ambient %.1f K (%.1f C) | %d registered deposit types",
+  "msg.earth_core.notebook_summary": "[Earth Core] STP %s kPa | Est. Ambient %s K (%s C) | %s registered deposit types",
   "block.earth_core.rich_magnetite_ore": "Rich Magnetite Deposit",
   "item.earth_core.rich_magnetite_ore": "Rich Magnetite Deposit",
   "block.earth_core.magnetite_ore": "Magnetite Deposit",
