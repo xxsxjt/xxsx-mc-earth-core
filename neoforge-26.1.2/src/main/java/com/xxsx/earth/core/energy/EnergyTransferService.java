@@ -24,6 +24,12 @@ public final class EnergyTransferService {
         if (!source.energyTypeId().equals(target.energyTypeId())) {
             return EnergyTransferResult.rejected("incompatible_energy_type");
         }
+        if (!source.canExtract()) {
+            return EnergyTransferResult.rejected("source_cannot_extract");
+        }
+        if (!target.canInsert()) {
+            return EnergyTransferResult.rejected("target_cannot_insert");
+        }
         long extractable = source.extract(maxAmount, true);
         if (extractable <= 0L) {
             return EnergyTransferResult.rejected("source_empty");
@@ -36,6 +42,9 @@ public final class EnergyTransferService {
             return EnergyTransferResult.direct(acceptable);
         }
         long extracted = source.extract(acceptable, false);
+        if (extracted <= 0L) {
+            return EnergyTransferResult.rejected("source_empty");
+        }
         long inserted = target.insert(extracted, false);
         return EnergyTransferResult.direct(inserted);
     }
@@ -65,6 +74,12 @@ public final class EnergyTransferService {
         if (rule == null) {
             return EnergyTransferResult.rejected("no_registered_contextual_interaction");
         }
+        if (!source.canExtract()) {
+            return EnergyTransferResult.rejected("source_cannot_extract");
+        }
+        if (!target.canInsert()) {
+            return EnergyTransferResult.rejected("target_cannot_insert");
+        }
         long availableSource = source.extract(maxSourceAmount, true);
         if (availableSource <= 0L) {
             return EnergyTransferResult.rejected("source_empty");
@@ -86,6 +101,9 @@ public final class EnergyTransferService {
             return EnergyTransferResult.contextual(scaledSource, simOut, rule.id());
         }
         long extracted = source.extract(scaledSource, false);
+        if (extracted <= 0L) {
+            return EnergyTransferResult.rejected("source_empty");
+        }
         long induced = rule.evaluator().evaluate(extracted, context);
         long inserted = target.insert(induced, false);
         return EnergyTransferResult.contextual(extracted, inserted, rule.id());

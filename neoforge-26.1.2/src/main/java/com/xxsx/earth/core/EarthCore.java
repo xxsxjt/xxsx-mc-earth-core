@@ -13,7 +13,7 @@ import org.slf4j.Logger;
 @Mod(EarthCore.MODID)
 public final class EarthCore {
     public static final String MODID = "earth_core";
-    public static final String VERSION = "0.7.6";
+    public static final String VERSION = "0.7.7";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EarthCore(IEventBus modBus) {

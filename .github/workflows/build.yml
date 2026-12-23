@@ -6,6 +6,9 @@ on:
     tags: ['v*']
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,4 +23,16 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build & Test
         working-directory: neoforge-26.1.2
-        run: gradle test build --no-daemon --console=plain
+        run: gradle test build -PdisableRecompilation=true --no-daemon --console=plain
+      - name: Verify built JAR size & SHA-256
+        run: |
+          JAR_PATH="neoforge-26.1.2/build/libs/earth-core-neoforge-26.1.2-beta.jar"
+          test -f "${JAR_PATH}"
+          ls -lh "${JAR_PATH}"
+          wc -c "${JAR_PATH}"
+          sha256sum "${JAR_PATH}"
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: earth-core-neoforge-26.1.2
+          path: neoforge-26.1.2/build/libs/earth-core-neoforge-26.1.2-beta.jar
